@@ -5,10 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { MEMES, TAGS } from '../meme-registry';
 
 const MEME_LIST = Object.values(MEMES);
+const MEME_FILE_PATTERN = /\.(?:gif|png)$/;
 
 describe('meme catalog', () => {
 	it('gives every meme an explicit title', () => {
-		expect(MEME_LIST).toHaveLength(49);
+		expect(MEME_LIST).toHaveLength(89);
 		expect(MEME_LIST.every((meme) => meme.title.trim().length > 0)).toBe(true);
 	});
 
@@ -25,13 +26,15 @@ describe('meme catalog', () => {
 		const entries = Object.entries(MEMES);
 		const filenames = entries.map(([, meme]) => meme.filename);
 		const imageFiles = readdirSync(new URL('../../../../images/', import.meta.url))
-			.filter((file) => file.endsWith('.png'))
+			.filter((file) => MEME_FILE_PATTERN.test(file))
 			.sort();
 
-		expect(imageFiles).toHaveLength(49);
+		expect(imageFiles).toHaveLength(89);
 		expect(new Set(filenames).size).toBe(filenames.length);
 		expect(new Set(MEME_LIST.map((meme) => meme.title)).size).toBe(MEME_LIST.length);
-		expect(entries.every(([key, meme]) => meme.filename === `${key}.png`)).toBe(true);
+		expect(
+			entries.every(([key, meme]) => meme.filename.replace(MEME_FILE_PATTERN, '') === key)
+		).toBe(true);
 		expect(filenames.sort()).toEqual(imageFiles);
 	});
 
