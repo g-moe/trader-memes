@@ -500,15 +500,15 @@ export const MEMES = {
 		tags: [...VWAP_TAGS],
 		title: 'VWAP.'
 	},
-	'vwap-as-it-was-written': {
-		filename: 'vwap-as-it-was-written.png',
-		tags: [...VWAP_TAGS],
-		title: 'VWAP. As It Was Written.'
-	},
 	'vwap-chad': {
 		filename: 'vwap-chad.png',
 		tags: [...VWAP_TAGS, 'chad', 'ict'],
 		title: 'VWAP Chad'
+	},
+	'vwap-lisan-al-gaib': {
+		filename: 'vwap-lisan-al-gaib.png',
+		tags: [...VWAP_TAGS],
+		title: 'VWAP. As It Was Written.'
 	},
 	'vwap-maxxer': {
 		filename: 'vwap-maxxer.png',
