@@ -9,7 +9,7 @@ const MEME_FILE_PATTERN = /\.(?:gif|png)$/;
 
 describe('meme catalog', () => {
 	it('gives every meme an explicit title', () => {
-		expect(MEME_LIST).toHaveLength(89);
+		expect(MEME_LIST).toHaveLength(90);
 		expect(MEME_LIST.every((meme) => meme.title.trim().length > 0)).toBe(true);
 	});
 
@@ -29,7 +29,7 @@ describe('meme catalog', () => {
 			.filter((file) => MEME_FILE_PATTERN.test(file))
 			.sort();
 
-		expect(imageFiles).toHaveLength(89);
+		expect(imageFiles).toHaveLength(90);
 		expect(new Set(filenames).size).toBe(filenames.length);
 		expect(new Set(MEME_LIST.map((meme) => meme.title)).size).toBe(MEME_LIST.length);
 		expect(

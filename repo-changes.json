@@ -1,7 +1,7 @@
 {
 	"$schema": "./schema/repo-changes.schema.json",
 	"version": 1,
-	"updated": "2026-12-11",
+	"updated": "2026-12-24",
 	"entries": {
 		"main": [
 			"Built Trader Memes as a responsive one-page gallery for 75 curated meme images.",
@@ -26,6 +26,7 @@
 		],
 		"add-discord-gif-memes": [
 			"Added 40 animated GIF memes picked from Discord favorites, with new tags: breakeven, double-bottom, fomo, gg, paper-hands, scalp, squeeze, ss-curse, stop, and stupid."
-		]
+		],
+		"add-stilgar-vwap-meme": ["Added the VWAP. As It Was Written. meme with the vwap search tag."]
 	}
 }
